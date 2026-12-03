@@ -24,12 +24,12 @@ struct SchemaView: View {
             }
             .width(min: 140, ideal: 220)
             TableColumn("Physical type") { s in
-                Text(s.column.physicalType.displayName).foregroundStyle(s.column.kind.color)
+                Text(s.column.physicalType.displayName).foregroundStyle(s.column.kind.ink)
             }
             .width(min: 90, ideal: 130)
             TableColumn("Logical type") { s in
                 Text(s.column.logicalType.displayName ?? "–")
-                    .foregroundStyle(s.column.logicalType.displayName == nil ? Color.secondary : s.column.kind.color)
+                    .foregroundStyle(s.column.logicalType.displayName == nil ? Color.secondary : s.column.kind.ink)
             }
             .width(min: 90, ideal: 160)
             TableColumn("Repetition") { s in
@@ -40,7 +40,7 @@ struct SchemaView: View {
             TableColumn("Compression") { s in
                 HStack(spacing: 4) {
                     ForEach(s.codecs, id: \.self) { codec in
-                        Text(codec.displayName).foregroundStyle(codec.color)
+                        Text(codec.displayName).foregroundStyle(codec.ink)
                     }
                 }
             }
@@ -57,7 +57,7 @@ struct SchemaView: View {
             TableColumn("Nulls") { s in
                 Text(s.nullCount.map { $0.formatted() } ?? "–")
                     .monospacedDigit()
-                    .foregroundStyle((s.nullCount ?? 0) > 0 ? Color.orange : Color.secondary)
+                    .foregroundStyle((s.nullCount ?? 0) > 0 ? Hue.orange.ink : Color.secondary)
             }
             .width(min: 60, ideal: 80)
             TableColumn("Size") { s in

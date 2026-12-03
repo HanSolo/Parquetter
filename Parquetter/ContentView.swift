@@ -25,11 +25,14 @@ struct ContentView: View {
                     ToolbarItem(placement: .primaryAction) {
                         Button("Open", systemImage: "folder") { model.showImporter = true }
                     }
+                    ToolbarItem(placement: .primaryAction) {
+                        ExportMenu(model: model)
+                    }
                 }
         }
-        .tint(.indigo)
+        .tint(Hue.indigo.accent)
         .onChange(of: model.searchText) { model.scheduleSearch() }
-        .navigationTitle(model.fileName.isEmpty ? "Parquet Viewer" : model.fileName)
+        .navigationTitle(model.fileName.isEmpty ? AppInfo.name : model.fileName)
         .navigationSubtitle(subtitle)
         .fileImporter(isPresented: $model.showImporter, allowedContentTypes: [.parquet, .data]) { result in
             switch result {
@@ -65,13 +68,7 @@ struct ContentView: View {
     @ViewBuilder
     private var detail: some View {
         if model.file == nil {
-            ContentUnavailableView {
-                Label("No file open", systemImage: "tablecells")
-            } description: {
-                Text("Drop a Parquet file here or press ⌘O.")
-            } actions: {
-                Button("Open…") { model.showImporter = true }
-            }
+            WelcomeView { model.showImporter = true }
         } else {
             switch model.tab {
             case .data: DataTableView(model: model)
@@ -82,6 +79,7 @@ struct ContentView: View {
     }
 }
 
+// MARK: - Field list (sidebar)
 
 struct FieldListView: View {
     @Bindable var model: ViewerModel
@@ -99,10 +97,10 @@ struct FieldListView: View {
                             Text(
                                 column.isReadable
                                     ? column.typeDescription + (column.isOptional ? ", optional" : "")
-                                    : "\(column.typeDescription) — repeated, not shown yet"
+                                    : "Keys of a map, shown in the map field"
                             )
                             .font(.caption)
-                            .foregroundStyle(column.kind.color.opacity(0.9))
+                            .foregroundStyle(column.kind.ink)
                         }
                     }
                 }

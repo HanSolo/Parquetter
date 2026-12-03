@@ -19,7 +19,7 @@ struct MetadataView: View {
                     LabeledContent("Row groups", value: String(meta.rowGroups.count))
                     LabeledContent("Footer size", value: ByteCountFormatter.string(fromByteCount: Int64(meta.footerLength), countStyle: .file))
                 } header: {
-                    Label("File", systemImage: "doc.fill").foregroundStyle(.blue)
+                    Label("File", systemImage: "doc.fill").foregroundStyle(Hue.blue.ink)
                 }
 
                 Section {
@@ -30,7 +30,7 @@ struct MetadataView: View {
                         )
                     }
                 } header: {
-                    Label("Row groups", systemImage: "square.stack.3d.up.fill").foregroundStyle(.orange)
+                    Label("Row groups", systemImage: "square.stack.3d.up.fill").foregroundStyle(Hue.orange.ink)
                 }
 
                 Section {
@@ -39,7 +39,7 @@ struct MetadataView: View {
                     }
                     ForEach(meta.keyValues) { kv in
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(kv.key).font(.headline).foregroundStyle(.indigo)
+                            Text(kv.key).font(.headline).foregroundStyle(Hue.indigo.ink)
                             Text(Self.prettyPrinted(kv.value ?? ""))
                                 .font(.system(.callout, design: .monospaced))
                                 .textSelection(.enabled)
@@ -48,7 +48,7 @@ struct MetadataView: View {
                         .padding(.vertical, 2)
                     }
                 } header: {
-                    Label("Key/value metadata", systemImage: "tag.fill").foregroundStyle(.purple)
+                    Label("Key/value metadata", systemImage: "tag.fill").foregroundStyle(Hue.purple.ink)
                 }
             }
             .formStyle(.grouped)
