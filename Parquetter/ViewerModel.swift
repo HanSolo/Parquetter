@@ -3,8 +3,8 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 extension UTType {
-    /// Resolves to a dynamic type when no app has registered `.parquet`, which is fine for open panels.
-    static let parquet = UTType(filenameExtension: "parquet") ?? .data
+    /// Declared in the target's Info settings (Imported Type Identifiers).
+    static let parquet: UTType = UTType(importedAs: "org.apache.parquet", conformingTo: .data)
 }
 
 /// One table row. `id` is the row index in the file, so sorting only permutes indices.
